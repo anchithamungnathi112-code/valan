@@ -1,0 +1,268 @@
+body{
+    margin:0;
+    font-family:-apple-system, BlinkMacSystemFont, sans-serif;
+    height:100vh;
+    background: linear-gradient(
+        135deg,
+        #F7DFD3,
+        #F3B5AD,
+        #FEA3BE,
+        #FBA2AB
+    );
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.screen{
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+/* เวลา */
+.time{
+    text-align:center;
+}
+
+/* ปุ่มปลดล็อก */
+.slide{
+    position:absolute;
+    bottom:60px;
+    width:260px;
+    height:50px;
+    background:rgba(255,255,255,0.25);
+    backdrop-filter:blur(15px);
+    border-radius:30px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-weight:500;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.slide:hover{
+    background:rgba(255,255,255,0.4);
+}
+
+/* Login */
+.login-box{
+    background:rgba(247,223,211,0.5);
+    backdrop-filter:blur(20px);
+    padding:35px;
+    border-radius:25px;
+    width:90%;
+    max-width:320px;
+    text-align:center;
+    margin-top:20px;
+    opacity:0;
+    transform:translateY(20px);
+    transition:0.5s;
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+
+.login-box.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.login-box h3{
+    color: rgba(255,255,255,0.95);
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:12px;
+    background:#F7DFD3;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    background:#FBA2AB;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#FEA3BE;
+}
+
+.pass-title{
+    color:white;
+    font-size:24px;
+    font-weight:500;
+    letter-spacing:1px;
+    margin-bottom:4px;
+    text-shadow:
+        0 4px 12px rgba(0,0,0,0.25),
+        0 1px 3px rgba(0,0,0,0.2);
+}
+
+.pass-sub{
+    color:white;
+    font-size:15px;
+    opacity:0.85;
+    margin-bottom:2px;
+}
+
+.hint{
+    color:white;
+    font-size:13px;
+    opacity:0.85;
+    font-style:italic;
+    margin-bottom:20px;
+    text-shadow:
+        0 3px 8px rgba(0,0,0,0.2);
+}
+
+.days{
+    font-family:'Inter', sans-serif;
+    font-size: clamp(38px, 8vw, 72px);
+    font-weight:700;
+    letter-spacing:1px;
+    color:#ffffff;
+    text-shadow:
+        0 8px 24px rgba(0,0,0,0.18),
+        0 2px 6px rgba(0,0,0,0.12);
+}
+
+.clock{
+    font-family:'Inter', sans-serif;
+    font-size: clamp(16px, 3.5vw, 28px);
+    font-weight:600;
+    margin-top:10px;
+    letter-spacing:2px;
+    color:#ffffff;
+    opacity:0.95;
+    text-shadow:
+        0 6px 18px rgba(0,0,0,0.16);
+}
+
+/* ================= LOVE LETTER ================= */
+
+/* ================= LOVE LETTER ================= */
+
+.letter-wrapper{
+    position:relative;
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* ซอง */
+.envelope{
+    position:relative;
+    width:280px;
+    height:180px;
+    background:#F3B5AD;
+    border-radius:12px;
+    box-shadow:0 25px 50px rgba(0,0,0,0.25);
+    overflow:hidden;
+    cursor:pointer;
+    transition:0.6s ease;
+}
+
+/* ฝาซอง */
+.flap{
+    position:absolute;
+    top:0;
+    left:0;
+    width:0;
+    height:0;
+    border-left:140px solid transparent;
+    border-right:140px solid transparent;
+    border-top:100px solid #e9a59c;
+    transform-origin:top;
+    transition:0.6s ease;
+    z-index:3;
+}
+
+/* กระดาษตอนพับ */
+.paper{
+    position:absolute;
+    width:85%;
+    height:160px;
+    background:white;
+    left:50%;
+    top:50%;
+    transform:translate(-50%, 40%) scaleY(0.2);
+    transform-origin:top;
+    padding:30px;
+    border-radius:15px;
+    text-align:left;
+    box-shadow:0 15px 30px rgba(0,0,0,0.2);
+    font-size:17px;
+    line-height:1.9;
+    opacity:0;
+    transition:all 0.8s ease;
+    overflow:hidden;
+
+    /* 👇 เปลี่ยนฟอนต์เฉพาะหน้านี้ */
+    font-family: 'Sarabun', sans-serif;
+    color:#444;
+}
+/* เปิดฝาซอง */
+.envelope.open .flap{
+    transform:rotateX(180deg);
+}
+
+/* เลื่อนกระดาษออก */
+.envelope.open .paper{
+    transform:translate(-50%, -120%) scaleY(1);
+    opacity:1;
+}
+
+/* ===== คลี่เต็มจอ (จัดกลางเป๊ะ) ===== */
+/* คลี่เต็มแผ่น (แก้ใหม่หมด) */
+.paper.full-open{
+    position:fixed !important;
+    top:50% !important;
+    left:50% !important;
+    width:90vw !important;
+    max-width:750px;
+    height:85vh;
+    transform:translate(-50%, -50%) !important;
+    border-radius:20px;
+    padding:50px;
+    overflow-y:auto;
+    z-index:9999;
+    opacity:1 !important;
+
+    font-family: 'Sarabun', sans-serif;
+}
+.letter-image{
+    display:block;
+    margin:0 auto 25px auto;   /* จัดกลางแน่นอน */
+    width:50%;
+    max-width:100px;
+    border-radius:20px;
+    object-fit:cover;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+
+@media (min-width: 1200px){
+    .days{
+        font-size:80px;
+    }
+
+    .clock{
+        font-size:30px;
+    }
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lock Screen 💗</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="screen">
+    <div class="time" id="time"></div>
+
+    <div class="login-box" id="loginBox">
+       <h3 class="pass-title">Enter Password 💗</h3>
+        <p class="hint">Hint : วันครบรอบ 💌</p>
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="login()">Unlock</button>
+    </div>
+
+    <div class="slide" id="slide" onclick="showLogin()">
+        แตะเพื่อปลดล็อก 
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
